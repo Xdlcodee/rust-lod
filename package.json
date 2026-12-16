@@ -1,0 +1,14 @@
+{
+  "name": "geometry-plus-godot4",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/preview_server.mjs",
+    "start": "node scripts/preview_server.mjs",
+    "build": "node -e \"console.log('Geometry+ Godot 4 + Rust GDExtension source ready.')\"",
+    "lint": "node --check scripts/preview_server.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

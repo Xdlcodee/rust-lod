@@ -1,0 +1,243 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/geometry_plus/editor/geometry_plus_dock.gd" id="1_dock"]
+
+[node name="GeometryPlusDock" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dock")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Content" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="OverviewHeader" type="Label" parent="ScrollContainer/Content"]
+layout_mode = 2
+text = "Overview"
+
+[node name="StatusLabel" type="Label" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Status: Initializing..."
+autowrap_mode = 2
+
+[node name="BackendLabel" type="Label" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Backend: Compatibility"
+autowrap_mode = 2
+
+[node name="GpuLabel" type="Label" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "GPU: Probing..."
+autowrap_mode = 2
+
+[node name="StatsLabel" type="Label" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Meshlets: 0 | LODs: 0"
+
+[node name="HSeparator1" type="HSeparator" parent="ScrollContainer/Content"]
+layout_mode = 2
+
+[node name="OptimizationHeader" type="Label" parent="ScrollContainer/Content"]
+layout_mode = 2
+text = "Optimization"
+
+[node name="OptimizeSelectedButton" type="Button" parent="ScrollContainer/Content"]
+layout_mode = 2
+tooltip_text = "Build meshlets and continuous HLOD for the currently selected MeshInstance3D without modifying the original asset."
+text = "Optimize Selected Mesh"
+
+[node name="OptimizeSceneButton" type="Button" parent="ScrollContainer/Content"]
+layout_mode = 2
+tooltip_text = "Scan the open 3D scene and preview static meshes eligible for optimization."
+text = "Optimize Entire Scene..."
+
+[node name="RestoreButton" type="Button" parent="ScrollContainer/Content"]
+layout_mode = 2
+tooltip_text = "Restore the original MeshInstance3D visibility and remove Geometry+ children (Undoable)."
+text = "Restore Original Geometry"
+
+[node name="CancelButton" type="Button" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Cancel Active Processing"
+
+[node name="ProgressBar" type="ProgressBar" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 100.0
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/Content"]
+layout_mode = 2
+
+[node name="RenderingHeader" type="Label" parent="ScrollContainer/Content"]
+layout_mode = 2
+text = "Rendering & Presets"
+
+[node name="RenderModeOption" type="OptionButton" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Automatic selects the safest backend; Compatibility guarantees native PBR/shadows."
+item_count = 3
+selected = 0
+popup/item_0/text = "Mode: Automatic"
+popup/item_0/id = 0
+popup/item_1/text = "Mode: Compatibility (CPU/ArrayMesh)"
+popup/item_1/id = 1
+popup/item_2/text = "Mode: GPU-Driven (RenderingDevice)"
+popup/item_2/id = 2
+
+[node name="PresetOption" type="OptionButton" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 6
+selected = 2
+popup/item_0/text = "Preset: Battery Saver"
+popup/item_0/id = 0
+popup/item_1/text = "Preset: Low-end PC"
+popup/item_1/id = 1
+popup/item_2/text = "Preset: Balanced"
+popup/item_2/id = 2
+popup/item_3/text = "Preset: High Quality"
+popup/item_3/id = 3
+popup/item_4/text = "Preset: Ultra Quality"
+popup/item_4/id = 4
+popup/item_5/text = "Preset: Custom"
+popup/item_5/id = 5
+
+[node name="TargetFpsOption" type="OptionButton" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 5
+selected = 2
+popup/item_0/text = "Target FPS: 30"
+popup/item_0/id = 0
+popup/item_1/text = "Target FPS: 45"
+popup/item_1/id = 1
+popup/item_2/text = "Target FPS: 60"
+popup/item_2/id = 2
+popup/item_3/text = "Target FPS: 90"
+popup/item_3/id = 3
+popup/item_4/text = "Target FPS: 120"
+popup/item_4/id = 4
+
+[node name="MemoryOption" type="OptionButton" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 6
+selected = 1
+popup/item_0/text = "Memory Budget: Low (128 MB)"
+popup/item_0/id = 0
+popup/item_1/text = "Memory Budget: Balanced (256 MB)"
+popup/item_1/id = 1
+popup/item_2/text = "Memory Budget: High (512 MB)"
+popup/item_2/id = 2
+popup/item_3/text = "Memory Budget: Ultra (1 GB)"
+popup/item_3/id = 3
+popup/item_4/text = "Memory Budget: Custom"
+popup/item_4/id = 4
+popup/item_5/text = "Memory Budget: Automatic"
+popup/item_5/id = 5
+
+[node name="ErrorLabel" type="Label" parent="ScrollContainer/Content"]
+layout_mode = 2
+text = "Screen-Space Error Threshold (px)"
+
+[node name="ErrorSlider" type="HSlider" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.25
+max_value = 8.0
+step = 0.05
+value = 1.5
+
+[node name="HystLabel" type="Label" parent="ScrollContainer/Content"]
+layout_mode = 2
+text = "LOD Hysteresis Margin (px)"
+
+[node name="HystSlider" type="HSlider" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 2.0
+step = 0.05
+value = 0.25
+
+[node name="FrustumCheck" type="CheckBox" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Cluster Frustum Culling"
+
+[node name="OcclusionCheck" type="CheckBox" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hi-Z Occlusion Culling (Forward+)"
+
+[node name="StreamingCheck" type="CheckBox" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Geometry Page Streaming"
+
+[node name="MaterialCheck" type="CheckBox" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Preserve Materials"
+
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer/Content"]
+layout_mode = 2
+
+[node name="DebugHeader" type="Label" parent="ScrollContainer/Content"]
+layout_mode = 2
+text = "Debugging"
+
+[node name="DebugOption" type="OptionButton" parent="ScrollContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 4
+selected = 0
+popup/item_0/text = "Debug View: Normal PBR"
+popup/item_0/id = 0
+popup/item_1/text = "Debug View: Wireframe"
+popup/item_1/id = 1
+popup/item_2/text = "Debug View: LOD Levels"
+popup/item_2/id = 2
+popup/item_3/text = "Debug View: Cluster Spheres"
+popup/item_3/id = 3
+
+[node name="PreviewDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Scene-Wide Optimization Preview"
+ok_button_text = "Apply Optimization"
+
+[node name="PreviewTree" type="Tree" parent="PreviewDialog"]
+unique_name_in_owner = true
+columns = 2
+column_titles_visible = true
+
+[connection signal="pressed" from="ScrollContainer/Content/OptimizeSelectedButton" to="." method="_on_optimize_selected_pressed"]
+[connection signal="pressed" from="ScrollContainer/Content/OptimizeSceneButton" to="." method="_on_optimize_scene_pressed"]
+[connection signal="pressed" from="ScrollContainer/Content/RestoreButton" to="." method="_on_restore_pressed"]
+[connection signal="pressed" from="ScrollContainer/Content/CancelButton" to="." method="_on_cancel_pressed"]
+[connection signal="item_selected" from="ScrollContainer/Content/RenderModeOption" to="." method="_on_render_mode_selected"]
+[connection signal="item_selected" from="ScrollContainer/Content/PresetOption" to="." method="_on_preset_selected"]
+[connection signal="item_selected" from="ScrollContainer/Content/TargetFpsOption" to="." method="_on_target_fps_selected"]
+[connection signal="item_selected" from="ScrollContainer/Content/MemoryOption" to="." method="_on_memory_selected"]
+[connection signal="value_changed" from="ScrollContainer/Content/ErrorSlider" to="." method="_on_error_changed"]
+[connection signal="value_changed" from="ScrollContainer/Content/HystSlider" to="." method="_on_hyst_changed"]
+[connection signal="item_selected" from="ScrollContainer/Content/DebugOption" to="." method="_on_debug_selected"]
+[connection signal="confirmed" from="PreviewDialog" to="." method="_on_preview_dialog_confirmed"]

@@ -1,0 +1,5 @@
+{
+  "name": "Godot LOD Workbench",
+  "description": "Interactive 3D Level of Detail (LOD) simulator, mesh complexity visualizer, and Godot 4 visibility range GDScript generator.",
+  "requestFramePermissions": []
+}

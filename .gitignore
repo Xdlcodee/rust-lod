@@ -1,0 +1,22 @@
+# Rust build artifacts
+rust/target/
+**/*.rs.bk
+
+# Godot 4 local editor/import caches
+.godot/
+**/.godot/
+.geometry_plus_cache/
+**/.geometry_plus_cache/
+*.translation
+
+# Node / container helper caches
+node_modules/
+dist/
+.vite/
+
+# Packaged release archives
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db

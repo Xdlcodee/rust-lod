@@ -1,0 +1,105 @@
+name: Geometry+ CI & Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  rust-checks:
+    name: Rust Format, Clippy & Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust Stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - name: Check formatting
+        run: cargo fmt --manifest-path rust/Cargo.toml -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --manifest-path rust/Cargo.toml --all-targets -- -D warnings
+
+      - name: Run Rust unit & integration tests
+        run: cargo test --manifest-path rust/Cargo.toml
+
+  build-binaries:
+    name: Build Native GDExtension (${{ matrix.os }})
+    needs: rust-checks
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target_os: linux
+          - os: windows-latest
+            target_os: windows
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust Stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - name: Build Linux binaries
+        if: matrix.target_os == 'linux'
+        run: |
+          chmod +x scripts/build.sh
+          ./scripts/build.sh
+
+      - name: Build Windows binaries
+        if: matrix.target_os == 'windows'
+        shell: pwsh
+        run: .\scripts\build.ps1
+
+      - name: Upload native binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: geometry_plus_bin_${{ matrix.target_os }}
+          path: addons/geometry_plus/bin/
+
+  godot-headless-smoke:
+    name: Godot 4.3 Headless Smoke Check
+    needs: build-binaries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Linux native binaries
+        uses: actions/download-artifact@v4
+        with:
+          name: geometry_plus_bin_linux
+          path: addons/geometry_plus/bin/
+
+      - name: Sync addon into demo project
+        run: |
+          mkdir -p demo/addons
+          cp -R addons/geometry_plus demo/addons/geometry_plus
+
+      - name: Download Godot 4.3 Linux headless
+        run: |
+          curl -fsSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.3-stable_linux.x86_64
+
+      - name: Run headless plugin smoke test
+        run: |
+          ./Godot_v4.3-stable_linux.x86_64 --headless --path demo --import --quit || true
+          ./Godot_v4.3-stable_linux.x86_64 --headless --path demo --script ../tests/godot/test_plugin_smoke.gd
